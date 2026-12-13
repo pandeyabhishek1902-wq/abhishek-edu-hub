@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Edu Hub - Free Study Links</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b0d0e;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-top: 8px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      background-color: #162032;
+      border: 1px solid #23334d;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 20px;
+      color: #f59e0b;
+    }
+
+    .header-text h1 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header-text h1 span {
+      color: #ea580c;
+    }
+
+    .header-text p {
+      font-size: 10px;
+      color: #9ca3af;
+      letter-spacing: 0.8px;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Telegram Card */
+    .telegram-card {
+      background: linear-gradient(145deg, #1d8fe1, #1577c2);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(29, 143, 225, 0.2);
+    }
+
+    .tg-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tg-icon-box {
+      width: 46px;
+      height: 46px;
+      background-color: #0d1620;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tg-icon-box svg {
+      width: 24px;
+      height: 24px;
+      fill: #38bdf8;
+    }
+
+    .tg-info h2 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .tg-info p {
+      font-size: 13px;
+      color: #e0f2fe;
+      line-height: 1.4;
+    }
+
+    .tg-btn {
+      display: block;
+      width: 100%;
+      background-color: #0c1117;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    .tg-btn:hover {
+      background-color: #161f2b;
+    }
+
+    .tg-handle {
+      text-align: center;
+      font-size: 12px;
+      color: #bae6fd;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* Status Badges */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .status-pill {
+      background-color: #112918;
+      color: #22c55e;
+      border: 1px solid #1a4226;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      display: block;
+      color: #22c55e;
+    }
+
+    /* Links Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background-color: #121517;
+      border: 1px solid #22272b;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-tags {
+      width: 100%;
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      min-height: 20px;
+    }
+
+    .tag-popular {
+      background-color: #dc2626;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-free {
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .circle {
+      border-radius: 50%;
+    }
+
+    .rounded-sq {
+      border-radius: 16px;
+    }
+
+    .bg-purple { background-color: #7e3af2; color: #ffffff; }
+    .bg-dark-pw { background-color: #0b0d0e; color: #a855f7; }
+    .bg-teal { background: linear-gradient(135deg, #0891b2, #155e75); color: #ffffff; }
+    .bg-lime { background: linear-gradient(135deg, #65a30d, #3f6212); color: #ffffff; }
+    .bg-orange { background-color: #c2410c; color: #ffffff; }
+    .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; }
+    .bg-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #ffffff; }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #22c55e;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    .open-btn {
+      display: block;
+      width: 100%;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+
+    .open-btn:hover {
+      background-color: #15803d;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #22c55e;
+      line-height: 1.6;
+      padding: 10px 6px 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-box">A</div>
+    <div class="header-text">
+      <h1>Abhishek <span>Edu Hub</span></h1>
+      <p>KANPUR • 100% FREE • PADHAI + RESULT</p>
+    </div>
+  </header>
+
+  <!-- Telegram Banner -->
+  <section class="telegram-card">
+    <div class="tg-top">
+      <div class="tg-icon-box">
+        <svg viewBox="0 0 24 24">
+          <path d="M21.5 3.5L2.5 10.8c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.2l-9.2 8.3-.3 5c.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.1c.3-1.3-.5-1.9-1.5-1.5z"/>
+        </svg>
+      </div>
+      <div class="tg-info">
+        <h2>Telegram Channel Join Karo</h2>
+        <p>Sab Notes, Updates aur Links Yahi Milenge</p>
+      </div>
+    </div>
+    <a href="https://t.me" target="_blank" class="tg-btn">Join Telegram Channel</a>
+    <div class="tg-handle">@pandey7406</div>
+  </section>
+
+  <!-- Feature Pills -->
+  <div class="badges-row">
+    <span class="status-pill">TEST MODE • FREE</span>
+    <span class="status-pill">No Fees</span>
+    <span class="status-pill">No Hidden Charges</span>
+    <span class="status-pill">Sab Free</span>
+  </div>
+
+  <!-- External Links Title -->
+  <h2 class="section-title">
+    Testing -
+    <span>External Links</span>
+  </h2>
+
+  <!-- Server Cards Grid -->
+  <main class="grid">
+
+    <!-- 1. RWA -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">RWA</div>
+      <h3>RWA</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://asmultiverse.org/rwa" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 2. PW -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-dark-pw">PW</div>
+      <h3>PW</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://stream.aryavidya.cc/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 3. Vidyagram Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-teal">V1</div>
+      <h3>Vidyagram Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://ais-pre-dfbxvvdgkiqif27xnafpv3-814699314936.asia-northeast1.run.app/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 4. Vidyagram Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-lime">V2</div>
+      <h3>Vidyagram Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://ais-pre-kteiya3j2enuhs2ex6q4ne-302179057623.asia-east1.run.app/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 5. RWA Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">R2</div>
+      <h3>RWA Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://rwa.spidyuniverse.in/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 6. PARMAR Academy -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-orange">PA</div>
+      <h3>PARMAR Academy</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="https://ais-pre-mcoks5bf3wd4cirbz3nv6t-737969307990.asia-southeast1.run.app/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 7. Career Will Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-blue">C1</div>
+      <h3>Career Will Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="http://pwnexus.eu.cc/career-will" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 8. Career Will Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-green">C2</div>
+      <h3>Career Will Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a href="http://cw.studybeepro.site/" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    Open - FREE dabao aur testing popup dekho • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
+  </footer>
+
+</body>
+</html>
